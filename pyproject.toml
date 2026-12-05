@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "grok-mcp"
+version = "0.1.0"
+description = "Expose the xAI Grok Responses API to MCP hosts"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "xxmi0766"}]
+keywords = ["grok", "xai", "mcp", "responses-api"]
+dependencies = [
+    "mcp[cli]>=2.0.0,<3",
+    "httpx>=0.28,<1",
+    "python-dotenv>=1.0,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.24,<2"]
+
+[project.urls]
+Homepage = "https://github.com/xxmi0766/grok-mcp"
+Repository = "https://github.com/xxmi0766/grok-mcp"
+Issues = "https://github.com/xxmi0766/grok-mcp/issues"
+
+[project.scripts]
+grok-mcp = "grok_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/grok_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
